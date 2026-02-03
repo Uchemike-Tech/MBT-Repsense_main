@@ -1,11 +1,9 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
+import { Image, StyleSheet, Platform, View } from 'react-native';
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 
 export default function HomeScreen() {
   return (
@@ -17,76 +15,152 @@ export default function HomeScreen() {
           style={styles.reactLogo}
         />
       }>
+      {/* Header Section */}
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
+        <View>
+            <ThemedText type="title">RepSense</ThemedText>
+            <ThemedText type="subtitle">Hello, Alex!</ThemedText>
+        </View>
+        <View style={styles.streakContainer}>
+            <IconSymbol name="flame.fill" size={24} color="#FF4500" />
+            <ThemedText style={styles.streakText}>12 Day Streak</ThemedText>
+        </View>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
+      {/* Daily Goal Card */}
+      <ThemedView style={styles.card}>
+        <ThemedText type="subtitle">Daily Goal</ThemedText>
+        <View style={styles.progressBarContainer}>
+            <View style={[styles.progressBarFill, { width: '75%' }]} />
+        </View>
+        <View style={styles.goalStats}>
+            <ThemedText>750 / 1000 reps</ThemedText>
+            <ThemedText style={styles.goalSubtext}>250 reps to go!</ThemedText>
+        </View>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
+
+      {/* Weekly Progress Section */}
+      <ThemedText type="subtitle" style={styles.sectionTitle}>Weekly Progress</ThemedText>
+      <View style={styles.statsGrid}>
+        <StatItem value="5" label="Workouts" trend="+20%" />
+        <StatItem value="4.2k" label="Reps" trend="+12%" />
+        <StatItem value="12.5t" label="Volume" trend="+8%" />
+        <StatItem value="340m" label="Time" />
+      </View>
+
+      {/* Active Routine / Focus */}
+      <ThemedView style={styles.card}>
+        <View style={styles.focusHeader}>
+            <ThemedText type="subtitle">Chest Day Focus</ThemedText>
+            <ThemedText style={styles.highlightText}>80% Done</ThemedText>
+        </View>
+        <ThemedText style={styles.routineContext}>Personal routine: Hypertrophy Phase 1</ThemedText>
       </ThemedView>
+
     </ParallaxScrollView>
   );
+}
+
+function StatItem({ value, label, trend }: { value: string; label: string; trend?: string }) {
+    return (
+        <ThemedView style={styles.statItem}>
+            <ThemedText type="defaultSemiBold" style={styles.statValue}>{value}</ThemedText>
+            <ThemedText style={styles.statLabel}>{label}</ThemedText>
+            {trend && <ThemedText style={styles.trendText}>{trend}</ThemedText>}
+        </ThemedView>
+    );
 }
 
 const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'space-between',
+    marginBottom: 16,
   },
-  stepContainer: {
-    gap: 8,
+  streakContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 69, 0, 0.1)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+    gap: 4,
+  },
+  streakText: {
+    color: '#FF4500',
+    fontWeight: '600',
+  },
+  card: {
+    padding: 16,
+    borderRadius: 12,
+    backgroundColor: 'rgba(150, 150, 150, 0.1)', // Subtle card background
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(150, 150, 150, 0.2)',
+  },
+  progressBarContainer: {
+    height: 12,
+    backgroundColor: 'rgba(150, 150, 150, 0.3)',
+    borderRadius: 6,
+    marginVertical: 12,
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: '100%',
+    backgroundColor: '#4CAF50', // Goal Green
+    borderRadius: 6,
+  },
+  goalStats: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  goalSubtext: {
+    opacity: 0.7,
+  },
+  sectionTitle: {
+    marginBottom: 12,
+  },
+  statsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+    marginBottom: 24,
+  },
+  statItem: {
+    flex: 1,
+    minWidth: '45%',
+    padding: 16,
+    borderRadius: 12,
+    backgroundColor: 'rgba(150, 150, 150, 0.1)',
+    alignItems: 'center',
+    gap: 4,
+  },
+  statValue: {
+    fontSize: 24,
+  },
+  statLabel: {
+    fontSize: 12,
+    opacity: 0.7,
+    textTransform: 'uppercase',
+  },
+  trendText: {
+    fontSize: 12,
+    color: '#4CAF50',
+    fontWeight: 'bold',
+  },
+  focusHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 8,
+  },
+  highlightText: {
+    color: '#2196F3',
+    fontWeight: 'bold',
+  },
+  routineContext: {
+    opacity: 0.7,
   },
   reactLogo: {
     height: 178,

@@ -1,11 +1,13 @@
-import { Image, StyleSheet, Platform, View } from 'react-native';
-import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { useRouter } from 'expo-router';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
+  const router = useRouter();
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -18,24 +20,42 @@ export default function HomeScreen() {
       {/* Header Section */}
       <ThemedView style={styles.titleContainer}>
         <View>
-            <ThemedText type="title">RepSense</ThemedText>
-            <ThemedText type="subtitle">Hello, Alex!</ThemedText>
+          <ThemedText type="title">RepSense</ThemedText>
+          <ThemedText type="subtitle">Hello, Alex!</ThemedText>
         </View>
         <View style={styles.streakContainer}>
-            <IconSymbol name="flame.fill" size={24} color="#FF4500" />
-            <ThemedText style={styles.streakText}>12 Day Streak</ThemedText>
+          <IconSymbol name="flame.fill" size={24} color="#FF4500" />
+          <ThemedText style={styles.streakText}>12 Day Streak</ThemedText>
         </View>
       </ThemedView>
+
+      {/* Quick Actions (Linking to new screens) */}
+      <View style={styles.actionsContainer}>
+        <TouchableOpacity style={styles.actionButton} onPress={() => router.push('/rep-counter')}>
+          <IconSymbol name="play.circle.fill" size={48} color="#4CAF50" />
+          <ThemedText style={styles.actionText}>Start Workout</ThemedText>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.actionButton} onPress={() => router.push('/equipment-setup')}>
+          <IconSymbol name="dumbbell.fill" size={48} color="#2196F3" />
+          <ThemedText style={styles.actionText}>Setup Gear</ThemedText>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.actionButton} onPress={() => router.push('/onboarding')}>
+          <IconSymbol name="person.crop.circle.fill" size={48} color="#FF9800" />
+          <ThemedText style={styles.actionText}>Info</ThemedText>
+        </TouchableOpacity>
+      </View>
 
       {/* Daily Goal Card */}
       <ThemedView style={styles.card}>
         <ThemedText type="subtitle">Daily Goal</ThemedText>
         <View style={styles.progressBarContainer}>
-            <View style={[styles.progressBarFill, { width: '75%' }]} />
+          <View style={[styles.progressBarFill, { width: '75%' }]} />
         </View>
         <View style={styles.goalStats}>
-            <ThemedText>750 / 1000 reps</ThemedText>
-            <ThemedText style={styles.goalSubtext}>250 reps to go!</ThemedText>
+          <ThemedText>750 / 1000 reps</ThemedText>
+          <ThemedText style={styles.goalSubtext}>250 reps to go!</ThemedText>
         </View>
       </ThemedView>
 
@@ -51,8 +71,8 @@ export default function HomeScreen() {
       {/* Active Routine / Focus */}
       <ThemedView style={styles.card}>
         <View style={styles.focusHeader}>
-            <ThemedText type="subtitle">Chest Day Focus</ThemedText>
-            <ThemedText style={styles.highlightText}>80% Done</ThemedText>
+          <ThemedText type="subtitle">Chest Day Focus</ThemedText>
+          <ThemedText style={styles.highlightText}>80% Done</ThemedText>
         </View>
         <ThemedText style={styles.routineContext}>Personal routine: Hypertrophy Phase 1</ThemedText>
       </ThemedView>
@@ -62,13 +82,13 @@ export default function HomeScreen() {
 }
 
 function StatItem({ value, label, trend }: { value: string; label: string; trend?: string }) {
-    return (
-        <ThemedView style={styles.statItem}>
-            <ThemedText type="defaultSemiBold" style={styles.statValue}>{value}</ThemedText>
-            <ThemedText style={styles.statLabel}>{label}</ThemedText>
-            {trend && <ThemedText style={styles.trendText}>{trend}</ThemedText>}
-        </ThemedView>
-    );
+  return (
+    <ThemedView style={styles.statItem}>
+      <ThemedText type="defaultSemiBold" style={styles.statValue}>{value}</ThemedText>
+      <ThemedText style={styles.statLabel}>{label}</ThemedText>
+      {trend && <ThemedText style={styles.trendText}>{trend}</ThemedText>}
+    </ThemedView>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -89,6 +109,19 @@ const styles = StyleSheet.create({
   },
   streakText: {
     color: '#FF4500',
+    fontWeight: '600',
+  },
+  actionsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginBottom: 24,
+  },
+  actionButton: {
+    alignItems: 'center',
+    gap: 8,
+  },
+  actionText: {
+    fontSize: 12,
     fontWeight: '600',
   },
   card: {
